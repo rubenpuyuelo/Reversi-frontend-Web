@@ -87,7 +87,7 @@ def generate_password(length: int = 8) -> str:
 
 ## Plantilla del correo
 
-- **Remitente:** `rreversi.auth@gmail.com`
+- **Remitente:** `<smtp-user@example.com>`
 - **Asunto:** `Tu nueva contraseña de Reversi`
 - **Cuerpo (texto plano):**
 
@@ -121,7 +121,7 @@ Si no solicitaste este cambio, contacta con nosotros respondiendo a este correo.
 environment:
   - SMTP_HOST=smtp.gmail.com
   - SMTP_PORT=587
-  - SMTP_USER=rreversi.auth@gmail.com
+  - SMTP_USER=<smtp-user@example.com>
   - SMTP_PASSWORD=<app-password-de-google>
 ```
 

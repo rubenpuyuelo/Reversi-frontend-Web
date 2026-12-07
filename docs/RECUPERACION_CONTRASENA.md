@@ -20,7 +20,7 @@
 ```
 1. Usuario pulsa "¿Olvidaste tu contraseña?" → ForgotPasswordModal
 2. Introduce email → POST /api/auth/forgot-password
-3. Backend envía correo desde rreversi.auth@gmail.com
+3. Backend envía correo desde <smtp-user@example.com>
    con enlace: https://<dominio>/?token=TOKEN
 4. Usuario hace clic en el enlace → la app carga con ?token=TOKEN en la URL
 5. App.tsx detecta el token → muestra pantalla "reset-password"
@@ -105,7 +105,7 @@ El equipo de back debe:
    - Invalida el token tras usarlo
 
 2. **Envío del correo en `POST /api/auth/forgot-password`**
-   - Remitente: `rreversi.auth@gmail.com`
+   - Remitente: `<smtp-user@example.com>`
    - El enlace del correo debe tener el formato: `{FRONTEND_URL}/?token={TOKEN}`
 
 ---
@@ -119,7 +119,7 @@ El equipo de back debe:
 environment:
   - SMTP_HOST=smtp.gmail.com
   - SMTP_PORT=587
-  - SMTP_USER=rreversi.auth@gmail.com
+  - SMTP_USER=<smtp-user@example.com>
   - SMTP_PASSWORD=<app-password-de-google>
   - FRONTEND_URL=http://localhost:8080   # en produccion, poner el dominio real
 ```
